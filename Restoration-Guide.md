@@ -17,7 +17,7 @@ Restoring Cities Skylines assets can be a very difficult and time consuming task
 --------------------
 We are going to use Blender to process the 3D model we exported from the game but you can use any program that you are accustomed to as long as you can find a way to apply the same procedures.
 
-- Open Blender and import the model files (main and LOD) which should be Wavefront objects (.obj) that we just exported. Import them one by one through `File -> Import -> Wavefront (.obj)` so they end up as separate objects in the scene.
+- Open Blender and import the model files (main and LOD) which should be Wavefront objects that we just exported. Import them one by one through `File -> Import -> Wavefront (.obj)` so they end up as separate objects in the scene.
 - Rename the object and belonging mesh to project standards if needed.
 
 ### Transform Object
@@ -52,6 +52,12 @@ Do the following steps (omitting the first one) for both the main and LOD object
 3. Add new material to the object, select it and do `Paste Material` from the special options.
 4. Go to `Node Editor` and change the `Image Texture` node's image to your assets diffuse texture.
 5. Rename the material to match the following standard: `<asset file name> (Main/LOD)`.
+
+### Exporting UV
+
+1. Open `3D Viewport` and `UV/Image Editor` editor side by side.
+2. In 3D viewport enter `Edit Mode` and select all vertices.
+3. In `UV/Image Editor` navigate to `UVs -> Export UV Layout`.
 
 ## Editing Textures
 --------------------
