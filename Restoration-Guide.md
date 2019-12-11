@@ -34,8 +34,7 @@ We are going to perform basic mesh cleanup by removing double vertices and delet
 If the model had a lot of double vertices and now looks too smooth and distorted in many places from `Object` mode this is because we removed the normals tied to the duplicate vertices that gave it definition. In order to restore the normals we have to transfer normals data from the duplicate object and apply it to our original object.
 
 - Set `Add Modifier -> Data Transfer -> Face Corner Data -> Topology (Custom Normals)` with `Source Object` set to the duplicate object and apply the modifier. The model should now have a defined surface without duplicate vertices.
-
-The last thing to do is to delete loose edges and vertices with `Mesh -> Clean Up -> Delete Loose`
+- Delete loose edges and vertices with `Mesh -> Clean Up -> Delete Loose`
 
 ### Import Textures
 
@@ -63,6 +62,20 @@ Do the following steps (omitting the first one) for both the main and LOD object
 --------------------
 We are going to use Gimp to process texture maps we exported from the game but you can use any program that you are accustomed to as long as you can find a way to apply the same procedures.
 
+### Create Projects
+
+* Copy texture project file templates for you asset type to asset root directory and rename it to match the asset root directory name with appropriate suffix for LOD project files. Do this for both main and LOD version of the template.
+* Import the following texture maps for main project file under the layer in brackets:
+
+  * **Alpha** (`alpha`)
+  * **Illumination** (`illumination`)
+  * **Normal** (`normal`)
+  * **Color** (`color`)
+  * **Specular** (`specular-2`)
+  * **Diffuse** (`diffuse-2`)
+
+* Import diffuse texture map for LOD project file under the layer name *"texture"*.
+
 ### Setup UV Masks
 
 1. Export UV layout as an image (as described in [Exporting UV](https://github.com/yooksi/cs-workshop/wiki/Restoration-Guide#exporting-uv) section) then import it in your texture project.
@@ -71,3 +84,4 @@ We are going to use Gimp to process texture maps we exported from the game but y
 
 If you need to select specific parts of the texture select UV Layout channel and intersect parts you want to work on using a selection tool of your choice (rectangle, ellipse, free select etc). To intersect with the current selection you can use the key combination `SHIFT + CTRL` when working with the tool or manually switch the mode under `Tool Options` as shown below.
 
+### 
