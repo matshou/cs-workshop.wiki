@@ -64,23 +64,25 @@ We are going to use Gimp to process texture maps we exported from the game but y
 
 ### Create Projects
 
-* Copy texture project file templates for you asset type to asset root directory and rename it to match the asset root directory name with appropriate suffix for LOD project files. Do this for both main and LOD version of the template.
-* Import the following texture maps for main project file under the layer in brackets:
+1. Copy texture project file templates for you asset type to asset root directory and rename it to match the asset root directory name with appropriate suffix for LOD project files. Do this for both main and LOD version of the template.
+2. Import the following texture maps for main project file under the layer in brackets:
 
-  * **Alpha** (`alpha`)
-  * **Illumination** (`illumination`)
-  * **Normal** (`normal`)
-  * **Color** (`color`)
-  * **Specular** (`specular-2`)
-  * **Diffuse** (`diffuse-2`)
+    * **Alpha** (`alpha`)
+    * **Illumination** (`illumination`)
+    * **Normal** (`normal`)
+    * **Color** (`color`)
+    * **Specular** (`specular-2`)
+    * **Diffuse** (`diffuse-2`)
 
-* Import diffuse texture map for LOD project file under the layer name *"texture"*.
+3. Import diffuse texture map for LOD project file under the layer name *"texture"*.
+4. Use `Alignment Tool` to align each texture map layer to the center relative to image.
+5. Save both XCF project files with better compression (`File -> Save As`).
 
 ### Setup UV Masks
 
 1. Export UV layout as an image (as described in [Exporting UV](https://github.com/yooksi/cs-workshop/wiki/Restoration-Guide#exporting-uv) section) then import it in your texture project.
 2. Use "Select by Color Tool" to select the alpha section of the UV layout (make sure the threshold under `Tool Options` is set to 0 or 1), invert the selection, expand the selection by 1 pixel and save it (`Select -> Save to Channel`) under a channel called "UV Layout". The reason we are expanding the selection is so we make sure that textures will not be cut-off at some parts since model object UV islands sometimes expand slightly past the UV layout border.
-3. Use the expanded UV layout as a layer mask for both diffuse and specular texture layer group. This will reduce file size as redundant texture parts are hidden away. It will also allow us to see what is actually part of the final texture and help us work with it.
+3. Use the expanded UV layout as a layer mask for diffuse and specular texture layer group (and other available texture maps if needed). This will reduce file size as redundant texture parts are hidden away. It will also allow us to see what is actually part of the final texture and help us work with it.
 
 If you need to select specific parts of the texture select UV Layout channel and intersect parts you want to work on using a selection tool of your choice (rectangle, ellipse, free select etc). To intersect with the current selection you can use the key combination `SHIFT + CTRL` when working with the tool or manually switch the mode under `Tool Options` as shown below.
 
